@@ -1,0 +1,218 @@
+.hero-section {
+    padding: 4rem 0;
+    background: rgba(255, 255, 255, .7);
+}
+
+.hero {
+    margin: 0 auto;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #ef476f 0%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-left {
+    background-color: #fff;
+    /* border: 2px solid #e5e7eb;
+    border-radius: 2rem;
+    box-shadow: 0 0.2rem 1.2rem rgba(0, 0, 0, 0.08); */
+    padding: 1rem 0.3rem;
+    margin: 1rem auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* width: min(600px, calc(100% - var(32px) * 2)); */
+    max-width: 100%;
+    width: 600px;
+    margin-inline: auto;
+    max-height: 100%;
+    height: 16rem;
+    margin-right: 0;
+}
+
+.hero-subtitle {
+    color: rgb(107, 114, 128);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 17.6px;
+    margin-bottom: 1rem;
+}
+
+.hero-link-div {
+    margin-left: 0rem;
+}
+
+.hero-link {
+    text-decoration: none;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+    background-color: rgb(245, 158, 11);
+    border-radius: 999px;
+    padding: 0.6rem 1.2rem;
+    margin-top: 1rem;
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.hero-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+            /* parlama için degrade */
+            120deg,
+            /* eğim açısı */
+            rgba(255, 255, 255, 0) 0%,
+            /* başta saydam */
+            rgba(255, 255, 255, 0.5) 50%,
+            /* ortada yarı saydam beyaz */
+            rgba(255, 255, 255, 0) 100%
+            /* sonda yine saydam */
+        );
+    transform: skewX(-25deg);
+}
+
+.hero-link:hover::before {
+    animation: shine-right 1s forwards;
+}
+
+.hero-link:not(:hover)::before {
+    animation: shine-left 1s forwards;
+}
+
+@keyframes shine-right {
+    0% {
+        left: -75%;
+    }
+
+    100% {
+        left: 125%;
+    }
+}
+
+@keyframes shine-left {
+    0% {
+        left: 125%;
+    }
+
+    100% {
+        left: -75%;
+    }
+}
+
+
+/* ------------------------------------------ */
+/*                 Right Part                 */
+/* ------------------------------------------ */
+
+
+.hero-right {
+    border: 4px solid black;
+    border-radius: 4rem;
+    max-width: 100%;
+    width: clamp(200px, 25vw, 350px);
+    aspect-ratio: 9 / 16;
+    margin-left: clamp(1rem, 5vw, 5rem);
+    display: inline-block;
+    /* height: 100vh; */
+    position: relative;
+    background:
+        linear-gradient(to bottom, grey 0%, white 15%) no-repeat;
+    box-shadow: 1rem 2px 20px rgba(0, 0, 0, 0.05);
+    animation: floatY 4s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes floatY {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 420px) {
+    @keyframes floatY {
+        0% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-8px);
+        }
+
+        100% {
+            transform: translateY(0);
+        }
+    }
+}
+
+.hero-right-camera-pictures {
+    position: absolute;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(20px, 50%, 100px);
+    height: 2rem;
+    background: black;
+    border-radius: 20rem;
+    margin-top: 1.6rem;
+    border: 2px solid black;
+
+}
+
+.hero-right-clock {
+    position: absolute;
+    top: 1.2rem;
+
+    --gap: clamp(8px, 1.8vw, 15px);
+    left: calc(-1 * var(--gap));
+
+    background: transparent;
+    font-size: clamp(12px, 1.4vw, 18px);
+    line-height: 1;
+    padding: 0 4rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.hero-right-phone-up {
+    position: absolute;
+    top: 1.2rem;
+    --gap: clamp(8px, 1.8vw, 24px);
+    right: calc(-1 * var(--gap));
+    background: transparent;
+    font-size: clamp(12px, 1.8vw, 18px);
+    line-height: 1;
+    padding: 0 3rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}

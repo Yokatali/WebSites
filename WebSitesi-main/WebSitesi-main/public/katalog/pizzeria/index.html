@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria - Yuta Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #FCD34D 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(217, 119, 6, 0.15);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '🍕';
+            font-size: 6rem;
+            display: block;
+            margin-bottom: 20px;
+            filter: drop-shadow(4px 6px 12px rgba(217, 119, 6, 0.3));
+            animation: rotate 4s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #D97706;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 0 4px 8px rgba(217, 119, 6, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #78716C;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #D97706, #F59E0B, #FCD34D);
+            background-size: 400% 400%;
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            animation: gradient 3s ease infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(217, 119, 6, 0.2);
+        }
+
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #D97706, #F59E0B);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .item-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .item-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #D97706;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(217, 119, 6, 0.1);
+        }
+
+        .item-description {
+            color: #78716C;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+
+        .size-option {
+            padding: 8px 15px;
+            background: rgba(217, 119, 6, 0.1);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #D97706;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, #D97706, #F59E0B);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(217, 119, 6, 0.4);
+        }
+
+        .specialty-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #D97706;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .back-btn {
+                position: static;
+                margin-bottom: 20px;
+            }
+            
+            .size-options {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">← Ana Sayfa</a>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Pizzeria</h1>
+            <p>İtalyan usulü hamur, kaliteli peynir ve taze malzemelerle hazırladığımız pizzalarımız. Gerçek İtalyan lezzeti!</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="specialty-tag">🔥 Popüler</div>
+                <div class="item-image">🍕</div>
+                <div class="item-name">Margherita</div>
+                <div class="item-description">İtalyan usulü domates sosu, mozzarella peyniri, taze fesleğen ve zeytinyağı.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺35</span>
+                    <span class="size-option">Orta ₺45</span>
+                    <span class="size-option">Büyük ₺55</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image">🧄</div>
+                <div class="item-name">Quattro Stagioni</div>
+                <div class="item-description">Dört mevsim pizzası: mantar, jambon, enginar kalbi ve zeytin.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺45</span>
+                    <span class="size-option">Orta ₺55</span>
+                    <span class="size-option">Büyük ₺65</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="specialty-tag">⭐ Özel</div>
+                <div class="item-image">🥓</div>
+                <div class="item-name">Diavola</div>
+                <div class="item-description">Acı sucuk, mozzarella, domates sosu ve acı biber ile şeytani lezzet.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺48</span>
+                    <span class="size-option">Orta ₺58</span>
+                    <span class="size-option">Büyük ₺68</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image">🧀</div>
+                <div class="item-name">Quattro Formaggi</div>
+                <div class="item-description">Dört peynir karışımı: mozzarella, gorgonzola, parmesan ve ricotta.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺50</span>
+                    <span class="size-option">Orta ₺60</span>
+                    <span class="size-option">Büyük ₺70</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image">🍄</div>
+                <div class="item-name">Funghi</div>
+                <div class="item-description">Taze mantar, mozzarella, domates sosu ve maydanoz ile doğal lezzet.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺42</span>
+                    <span class="size-option">Orta ₺52</span>
+                    <span class="size-option">Büyük ₺62</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="specialty-tag">👑 Mega</div>
+                <div class="item-image">🍖</div>
+                <div class="item-name">Meat Lovers</div>
+                <div class="item-description">Et severlere özel: sucuk, salam, jambon, köfte ve mozzarella.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺55</span>
+                    <span class="size-option">Orta ₺70</span>
+                    <span class="size-option">Büyük ₺85</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image">🐟</div>
+                <div class="item-name">Salmone</div>
+                <div class="item-description">Füme somon, kapari, kırmızı soğan, krema ve dereotu ile.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺52</span>
+                    <span class="size-option">Orta ₺65</span>
+                    <span class="size-option">Büyük ₺78</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="specialty-tag">🌱 Vegan</div>
+                <div class="item-image">🥗</div>
+                <div class="item-name">Vegetariana</div>
+                <div class="item-description">Sebze karışımı: biber, mantar, domates, zeytin ve vegan peynir.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺40</span>
+                    <span class="size-option">Orta ₺50</span>
+                    <span class="size-option">Büyük ₺60</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-image">🍍</div>
+                <div class="item-name">Hawaii</div>
+                <div class="item-description">Jambon, ananas, mozzarella ve domates sosu ile tropikal tat.</div>
+                <div class="size-options">
+                    <span class="size-option">Küçük ₺46</span>
+                    <span class="size-option">Orta ₺56</span>
+                    <span class="size-option">Büyük ₺66</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: rgba(217, 119, 6, 0.1); border-radius: 20px;">
+            <h3 style="color: #D97706; margin-bottom: 15px; font-size: 1.5rem;">🎯 Pizza Fırsatları</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 15px; border: 2px solid rgba(217, 119, 6, 0.2);">
+                    <h4 style="color: #D97706; margin-bottom: 10px;">🍕 İkili Combo</h4>
+                    <p style="color: #78716C;">2 Orta Boy Pizza + 2L Kola</p>
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #D97706; margin-top: 10px;">₺99</div>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 15px; border: 2px solid rgba(217, 119, 6, 0.2);">
+                    <h4 style="color: #D97706; margin-bottom: 10px;">🍕 Aile Paketi</h4>
+                    <p style="color: #78716C;">1 Büyük + 1 Orta Pizza + Garlic Bread + 2L İçecek</p>
+                    <div style="font-size: 1.3rem; font-weight: bold; color: #D97706; margin-top: 10px;">₺139</div>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 15px; border: 2px solid rgba(217, 119, 6, 0.2);">
+                    <h4 style="color: #D97706; margin-bottom: 10px;">🍕 Hafta Sonu</h4>
+                    <p style="color: #78716C;">3 Pizza Al 2 Pizza Öde!</p>
+                    <div style="font-size: 1.1rem; font-weight: bold; color: #D97706; margin-top: 10px;">Cumartesi-Pazar</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
