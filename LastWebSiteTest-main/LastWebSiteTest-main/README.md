@@ -6,13 +6,6 @@ Restoranlar için **çok dilli, tek sayfalık QR menü vitrini**. Müşteriye y�
 
 `qrmenuwebsite`, masaya yerleştirilen QR kodun yönlendirdiği müşteri arayüzüdür. Tek sayfa üzerinde restoranın menüsünü modern ve mobil uyumlu bir şekilde sergiler. i18next sayesinde ziyaretçinin diline göre içerik otomatik uyarlanabilir.
 
-## 🖼️ QR Görselleri
-
-<p align="center">
-  <img src="./src/images/qrtahta.png" alt="Ahşap temalı QR" width="220" />
-  <img src="./src/images/qrmetal.png" alt="Metal temalı QR" width="220" />
-</p>
-
 ## ✨ Özellikler
 
 - **Tek Sayfa Tasarım** — Header, Hero, Menü ve QR bölümleri
